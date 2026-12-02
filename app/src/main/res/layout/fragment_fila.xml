@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/black"
-    tools:context=".ui.FilaFragment">
+    tools:context=".ui.fila.FilaFragment">
 
     <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recycler_view_fila"
+        android:id="@+id/recyclerViewFila"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:paddingBottom="100dp"
@@ -17,7 +17,7 @@
         tools:listitem="@layout/item_pessoa" />
 
     <TextView
-        android:id="@+id/text_view_empty_fila"
+        android:id="@+id/textViewEmptyFila"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
@@ -28,7 +28,7 @@
         tools:visibility="visible"/>
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fab_add_pessoa"
+        android:id="@+id/fabAddPessoa"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_alignParentEnd="true"

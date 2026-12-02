@@ -1,10 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aerial</string>
-    <string-array name="tipos_movimento">
-        <item>Subida</item>
-        <item>Trava</item>
-        <item>Figura</item>
-        <item>Giro</item>
-        <item>Queda</item>
+    <string name="app_name">"Aerial"</string>
+    <string name="aba_fila">"Fila"</string>
+    <string name="aba_tabela">"Tabela"</string>
+    <string name="aba_horarios">"Horários"</string>
+    <string name="aba_galeria">"Galeria"</string>
+    <string name="fila_vazia">"Ninguém na fila ainda.\nToque em + para adicionar."</string>
+    <string name="pessoa_removida">"%1$s removida da fila"</string>
+    <string name="titulo_adicionar_pessoa">"Adicionar à fila"</string>
+    <string name="adicionar">"Adicionar"</string>
+    <string name="cancelar">"Cancelar"</string>
+    <string name="titulo_pessoa_nao_encontrada">"Pessoa não encontrada"</string>
+    <string name="pergunta_criar_pessoa">"Deseja cadastrar \"%1$s\" e colocar na fila?"</string>
+    <string name="sim_criar">"Sim, criar"</string>
+    <string name="nao">"Não"</string>
+    <string name="titulo_selecione_pessoa">"Selecione a pessoa"</string>
+    <string name="pessoa_adicionada_na_fila">"%1$s adicionada à fila"</string>
+    <string name="pessoa_ja_esta_na_fila">"%1$s já está na fila"</string>
+    <string name="pessoa_invalida">"Não foi possível adicionar essa pessoa"</string>
+    <string name="titulo_novo_movimento">"Novo movimento"</string>
+    <string name="movimento_adicionado">"Movimento adicionado"</string>
+    <string name="movimento_ja_existe">"Já existe um movimento com esse nome"</string>
+    <string name="movimento_sem_nome">"Informe o nome do movimento"</string>
+    <string name="titulo_exibir_por">"Exibir por:"</string>
+    <string name="titulo_buscar_movimento">"Buscar movimento"</string>
+    <string name="dica_nome_do_movimento">"Nome do movimento"</string>
+    <string name="procurar">"Procurar"</string>
+    <string name="titulo_ajuda">"Ajuda"</string>
+    <string name="titulo_atualizacao_disponivel">"Atualização disponível"</string>
+    <string name="mensagem_atualizacao_disponivel">"Há uma versão mais nova do app. Você está usando a %1$s."</string>
+    <string name="baixar_agora">"Baixar agora"</string>
+    <string name="depois">"Depois"</string>
+    <string name="papel_instrutor">"Instrutor"</string>
+    <string name="papel_aluno">"Aluno"</string>
+    <string name="contador_de_midia">"%1$d / %2$d"</string>
+    <string name="movimento_nao_encontrado">"Movimento não encontrado: %1$s"</string>
+
+    <string-array name="opcoes_ordenacao">
+        <item>"Dificuldade (padrão)"</item>
+        <item>"Ordem alfabética"</item>
+        <item>"Alfabética por tipo"</item>
+        <item>"Buscar movimento..."</item>
+    </string-array>
+    <string-array name="mensagens_ordenacao">
+        <item>"Ordenado por dificuldade"</item>
+        <item>"Ordenado em ordem alfabética"</item>
+        <item>"Ordenado alfabeticamente por tipo"</item>
+    </string-array>
+    <string-array name="texto_de_ajuda">
+        <item>"Aba Fila\n"</item>
+        <item>"Gerencie quem está esperando para subir. Toque em uma pessoa para selecioná-la e toque de novo para abrir o perfil. Com a pessoa selecionada, arraste para reordenar ou deslize para remover."</item>
+        <item>"\n\nAba Tabela\n"</item>
+        <item>"Mostra o progresso de cada aluno em cada movimento. Toque numa célula para avançar o status ou segure para escolher diretamente:"</item>
+        <item>"\n   ⚪ BRANCO"</item>
+        <item>": ainda não tentou o movimento."</item>
+        <item>"\n   🟡 JÁ FEZ"</item>
+        <item>": já realizou o movimento."</item>
+        <item>"\n   🔵 APRENDEU"</item>
+        <item>": domina o movimento."</item>
+        <item>"\n   🔴 NÃO CONSEGUE"</item>
+        <item>": ainda não consegue fazer o movimento.\n\n"</item>
+        <item>"A coluna Movimento é separada em cores:"</item>
+        <item>"e "</item>
+        <item>"\n\nOs movimentos estão ordenados por tipo e dificuldade. Toque nas estrelas para votar na dificuldade de um movimento.\n\n"</item>
+        <item>"• Toque no NOME do aluno para abrir o perfil e no NOME do movimento para ver os detalhes."</item>
+        <item>"\n\nGaleria\n"</item>
+        <item>"Vídeos dos movimentos em rolagem infinita; toque num vídeo para ver em tela cheia."</item>
     </string-array>
 </resources>

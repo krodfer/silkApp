@@ -1,20 +1,17 @@
-import java.io.FileInputStream
 import java.util.Properties
 
 plugins {
     id("com.android.application")
 }
 
-val localProperties = Properties()
-val localPropertiesFile = rootProject.file("local.properties")
-if (localPropertiesFile.exists()) {
-    localProperties.load(localPropertiesFile.inputStream())
-    localPropertiesFile.inputStream().use { inputStream ->
-        localProperties.load(inputStream)
+val localProperties = Properties().apply {
+    val arquivo = rootProject.file("local.properties")
+    if (arquivo.exists()) {
+        arquivo.inputStream().use { load(it) }
     }
 }
-
-val googleSheetsServiceKey = localProperties.getProperty("google.sheets.service.key") ?: ""
+val chaveDeApi = localProperties.getProperty("API_KEY") ?: ""
+val chaveDaContaDeServico = localProperties.getProperty("google.sheets.service.key") ?: ""
 
 android {
     namespace = "com.example.ufabcirco"
@@ -28,8 +25,7 @@ android {
         val variant = this
         variant.outputs.all {
             val output = this as com.android.build.gradle.internal.api.ApkVariantOutputImpl
-            val newName = "Aerial_${variant.versionName}.apk"
-            output.outputFileName = newName
+            output.outputFileName = "Aerial_${variant.versionName}.apk"
         }
     }
 
@@ -41,23 +37,18 @@ android {
         versionName = "versao1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "GOOGLE_SHEETS_SERVICE_KEY", "\"$googleSheetsServiceKey\"")
-        buildConfigField("String", "VERSION_NAME", "\"$versionName\"")
+
+        buildConfigField("String", "API_KEY", "\"$chaveDeApi\"")
+        buildConfigField("String", "GOOGLE_SHEETS_SERVICE_KEY", "\"$chaveDaContaDeServico\"")
     }
 
     buildTypes {
         getByName("release") {
             isMinifyEnabled = false
-            val apiKey = localProperties.getProperty("API_KEY") ?: ""
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "API_KEY", "\"$apiKey\"")
-        }
-        getByName("debug") {
-            val apiKey = localProperties.getProperty("API_KEY") ?: ""
-            buildConfigField("String", "API_KEY", "\"$apiKey\"")
         }
     }
 
@@ -74,26 +65,28 @@ android {
 }
 
 dependencies {
-    implementation(libs.core.ktx)
+    // AndroidX e Material
+    implementation(libs.core)
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
+    implementation(libs.fragment)
     implementation(libs.constraintlayout)
+    implementation(libs.cardview)
+    implementation(libs.viewpager2)
+    implementation(libs.lifecycle.viewmodel)
+    implementation(libs.lifecycle.livedata)
     implementation(libs.flexbox)
-    implementation(libs.core.ktx)
-    implementation(libs.appcompat)
 
+    // Google Sheets, mídia e imagens
+    implementation(libs.google.api.client.android)
+    implementation(libs.google.api.services.sheets)
+    implementation(libs.google.auth.library.oauth2.http)
+    implementation(libs.exoplayer)
+    implementation(libs.glide)
+    annotationProcessor(libs.glide.compiler)
 
     testImplementation(libs.junit)
-
-
-    implementation("com.google.api-client:google-api-client-android:1.23.0")
-    implementation("com.google.android.exoplayer:exoplayer:2.19.1")
-    implementation("com.google.apis:google-api-services-sheets:v4-rev20220308-1.32.1")
-    implementation("com.google.auth:google-auth-library-oauth2-http:0.21.1")
-    implementation("com.github.bumptech.glide:glide:4.12.0")
-
-    annotationProcessor("com.github.bumptech.glide:compiler:4.12.0")
 
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

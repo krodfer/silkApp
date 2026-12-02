@@ -7,7 +7,7 @@
     android:padding="16dp">
 
     <LinearLayout
-        android:id="@+id/title_group"
+        android:id="@+id/titleGroup"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@android:color/black"
@@ -26,7 +26,7 @@
         android:translationY="28dp" >
 
         <TextView
-            android:id="@+id/text_view_movimento_title"
+            android:id="@+id/textViewMovimentoTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/pacifico"
@@ -35,7 +35,7 @@
             android:text="Nome do Movimento" />
 
         <TextView
-            android:id="@+id/text_view_movimento_tipo"
+            android:id="@+id/textViewMovimentoTipo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/quicksand"
@@ -46,7 +46,7 @@
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/difficulty_group"
+        android:id="@+id/difficultyGroup"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
@@ -57,7 +57,7 @@
         android:layout_marginTop="2dp">
 
         <RatingBar
-            android:id="@+id/rating_bar_difficulty"
+            android:id="@+id/ratingBarDifficulty"
             style="?android:attr/ratingBarStyleIndicator"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -71,7 +71,7 @@
             android:progressBackgroundTint="#f6ebdf"/>
 
         <TextView
-            android:id="@+id/text_view_difficulty_label"
+            android:id="@+id/textViewDifficultyLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="#56114b"
@@ -96,7 +96,7 @@
             android:layout_weight="1">
 
             <com.google.android.exoplayer2.ui.PlayerView
-                android:id="@+id/video_view_detail"
+                android:id="@+id/videoViewDetail"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
@@ -105,7 +105,7 @@
                 android:visibility="gone" />
 
             <ImageView
-                android:id="@+id/image_view_detail"
+                android:id="@+id/imageViewDetail"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_gravity="center"
@@ -113,14 +113,14 @@
                 android:scaleType="fitCenter" />
 
             <ProgressBar
-                android:id="@+id/progress_bar_loading"
+                android:id="@+id/progressBarLoading"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:indeterminateTint="#56114b" />
 
             <TextView
-                android:id="@+id/text_view_image_counter"
+                android:id="@+id/textViewImageCounter"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|center_horizontal"
@@ -146,7 +146,7 @@
             android:paddingStart="12dp">
 
             <LinearLayout
-                android:id="@+id/section_buttons_container"
+                android:id="@+id/sectionButtonsContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
@@ -160,7 +160,7 @@
                 android:clipToPadding="false">
 
                 <TextView
-                    android:id="@+id/text_view_content"
+                    android:id="@+id/textViewContent"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="60dp"

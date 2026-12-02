@@ -15,7 +15,7 @@
         android:clipChildren="false">
 
         <VideoView
-            android:id="@+id/video_view_post"
+            android:id="@+id/videoViewPost"
             android:layout_width="0dp"
             android:layout_height="0dp"
             app:layout_constraintDimensionRatio="1:1"

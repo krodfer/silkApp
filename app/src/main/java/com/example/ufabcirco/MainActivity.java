@@ -6,50 +6,54 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager2.widget.ViewPager2;
-import com.example.ufabcirco.adapter.SectionsPagerAdapter;
+
+import com.example.ufabcirco.ui.principal.AbaPrincipal;
+import com.example.ufabcirco.ui.principal.AbasPagerAdapter;
+import com.example.ufabcirco.viewmodel.CircoViewModel;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 
 public class MainActivity extends AppCompatActivity {
 
+    private CircoViewModel viewModel;
+
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    protected void onCreate(Bundle estadoSalvo) {
+        super.onCreate(estadoSalvo);
         setContentView(R.layout.activity_main);
+        viewModel = new ViewModelProvider(this).get(CircoViewModel.class);
 
-        ViewPager2 viewPager = findViewById(R.id.view_pager_main);
-        TabLayout tabLayout = findViewById(R.id.tab_layout);
+        ViewPager2 paginador = findViewById(R.id.viewPagerMain);
+        TabLayout abas = findViewById(R.id.tabLayout);
 
-        tabLayout.setTabIconTint(null);
+        abas.setTabIconTint(null);
+        paginador.setAdapter(new AbasPagerAdapter(getSupportFragmentManager(), getLifecycle()));
+        paginador.setUserInputEnabled(false);
 
-        SectionsPagerAdapter sectionsPagerAdapter = new SectionsPagerAdapter(getSupportFragmentManager(), getLifecycle());
-        viewPager.setAdapter(sectionsPagerAdapter);
+        new TabLayoutMediator(abas, paginador, (aba, posicao) ->
+                aba.setCustomView(criarVisualDaAba(AbaPrincipal.values()[posicao]))).attach();
 
-        viewPager.setUserInputEnabled(false);
+        paginador.setCurrentItem(AbaPrincipal.TABELA.ordinal(), false);
+    }
 
-        int[] tabIcons = {
-                R.drawable.ic_fila,
-                R.drawable.ic_tabela,
-                R.drawable.ic_horarios,
-                R.drawable.ic_galeria
-        };
+    private View criarVisualDaAba(AbaPrincipal aba) {
+        View visual = getLayoutInflater().inflate(R.layout.item_aba_custom, null);
+        ((TextView) visual.findViewById(R.id.tabText)).setText(aba.getIdDoTitulo());
+        ((ImageView) visual.findViewById(R.id.tabIcon)).setImageResource(aba.getIdDoIcone());
+        return visual;
+    }
 
-        String[] titulos = {"Fila", "Tabela", "Horários", "Galeria"};
+    @Override
+    protected void onStart() {
+        super.onStart();
+        viewModel.iniciarSincronizacao();
+    }
 
-        new TabLayoutMediator(tabLayout, viewPager, (tab, position) -> {
-            View customView = getLayoutInflater().inflate(R.layout.item_aba_custom, null);
-
-            TextView tv = customView.findViewById(R.id.tab_text);
-            tv.setText(titulos[position]);
-
-            ImageView img = customView.findViewById(R.id.tab_icon);
-            img.setImageResource(tabIcons[position]);
-
-            tab.setCustomView(customView);
-        }).attach();
-
-        viewPager.setCurrentItem(1, false);
+    @Override
+    protected void onStop() {
+        viewModel.pararSincronizacao();
+        super.onStop();
     }
 }
-

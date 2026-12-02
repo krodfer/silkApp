@@ -7,7 +7,7 @@
     android:gravity="center">
 
     <ImageButton
-        android:id="@+id/btn_star_0"
+        android:id="@+id/btnStar0"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_marginEnd="-5dp"
@@ -16,7 +16,7 @@
         android:contentDescription="0 estrela" />
 
     <ImageButton
-        android:id="@+id/btn_star_1"
+        android:id="@+id/btnStar1"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_marginEnd="-5dp"
@@ -25,7 +25,7 @@
         android:contentDescription="1 estrela" />
 
     <ImageButton
-        android:id="@+id/btn_star_2"
+        android:id="@+id/btnStar2"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_marginEnd="-5dp"
@@ -34,7 +34,7 @@
         android:contentDescription="2 estrelas" />
 
     <ImageButton
-        android:id="@+id/btn_star_3"
+        android:id="@+id/btnStar3"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_marginEnd="-5dp"
@@ -43,7 +43,7 @@
         android:contentDescription="3 estrelas" />
 
     <ImageButton
-        android:id="@+id/btn_star_4"
+        android:id="@+id/btnStar4"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_marginEnd="-5dp"
@@ -52,7 +52,7 @@
         android:contentDescription="4 estrelas" />
 
     <ImageButton
-        android:id="@+id/btn_star_5"
+        android:id="@+id/btnStar5"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_marginEnd="-5dp"

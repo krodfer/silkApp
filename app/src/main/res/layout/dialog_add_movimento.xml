@@ -13,7 +13,7 @@
         android:background="#f7ece0">
 
         <EditText
-            android:id="@+id/edit_nome_movimento"
+            android:id="@+id/editNomeMovimento"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Nome do Movimento"
@@ -31,11 +31,10 @@
             android:textStyle="bold" />
 
         <Spinner
-            android:id="@+id/spinner_tipo"
+            android:id="@+id/spinnerTipo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:backgroundTint="#56114b"
-            android:entries="@array/tipos_movimento" />
+            android:backgroundTint="#56114b" />
 
         <TextView
             android:layout_width="match_parent"
@@ -46,7 +45,7 @@
             android:fontFamily="@font/quicksand" />
 
         <RatingBar
-            android:id="@+id/rating_dificuldade"
+            android:id="@+id/ratingDificuldade"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:numStars="5"
@@ -55,7 +54,7 @@
             android:secondaryProgressTint="#8E6B88" />
 
         <EditText
-            android:id="@+id/edit_descricao"
+            android:id="@+id/editDescricao"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Descrição"
@@ -65,7 +64,7 @@
             android:fontFamily="@font/quicksand" />
 
         <EditText
-            android:id="@+id/edit_variantes"
+            android:id="@+id/editVariantes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="#56114b"

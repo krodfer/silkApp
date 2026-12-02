@@ -14,7 +14,7 @@
         android:padding="16dp">
 
         <TextView
-            android:id="@+id/text_view_nome"
+            android:id="@+id/textViewNome"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Nome da Pessoa"
@@ -22,14 +22,14 @@
             android:textStyle="bold" />
 
         <com.google.android.flexbox.FlexboxLayout
-            android:id="@+id/flexbox_moves"
+            android:id="@+id/flexboxMoves"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:flexWrap="wrap"
             android:layout_marginTop="8dp"/>
 
         <Button
-            android:id="@+id/button_remover"
+            android:id="@+id/buttonRemover"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"

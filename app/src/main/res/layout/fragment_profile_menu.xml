@@ -8,7 +8,7 @@
     tools:layout_gravity="center">
 
     <TextView
-        android:id="@+id/text_view_profile_name"
+        android:id="@+id/textViewProfileName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="48dp"
@@ -17,7 +17,7 @@
         android:gravity="center"
         android:textColor="@android:color/black"
         android:textSize="34sp"
-        app:layout_constraintBottom_toTopOf="@+id/text_view_profile_role"
+        app:layout_constraintBottom_toTopOf="@+id/textViewProfileRole"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintHorizontal_bias="0.9"
@@ -26,7 +26,7 @@
         tools:text="Nome da Pessoa" />
 
     <TextView
-        android:id="@+id/text_view_profile_role"
+        android:id="@+id/textViewProfileRole"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="60dp"
@@ -35,7 +35,7 @@
         android:textColor="@android:color/darker_gray"
         android:textSize="18sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toTopOf="@+id/scroll_view_moves"
+        app:layout_constraintBottom_toTopOf="@+id/scrollViewMoves"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintHorizontal_bias="0.37"
@@ -43,7 +43,7 @@
         tools:text="Aluno" />
 
     <ScrollView
-        android:id="@+id/scroll_view_moves"
+        android:id="@+id/scrollViewMoves"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="100dp"
@@ -70,7 +70,7 @@
                 android:paddingEnd="8dp">
 
                 <TextView
-                    android:id="@+id/text_view_column_one"
+                    android:id="@+id/textViewColumnOne"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/quicksand"
@@ -89,7 +89,7 @@
                 android:paddingStart="8dp">
 
                 <TextView
-                    android:id="@+id/text_view_column_two"
+                    android:id="@+id/textViewColumnTwo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/quicksand"

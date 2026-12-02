@@ -1,43 +1,45 @@
 # Aerial 🎪
 
-O **Aerial** é um aplicativo Android nativo desenvolvido para auxiliar na gestão e organização de treinos e aulas de artes circenses. Ele simplifica o controle de fluxo de alunos em aparelhos por meio de um sistema de filas e automatiza o registro de atividades e movimentos diretamente na nuvem.
+O **Aerial** é um aplicativo Android nativo (Java) para organizar treinos e aulas de artes circenses: controla a fila de alunos nos aparelhos, o progresso de cada aluno em cada movimento e um acervo de movimentos aéreos com fotos e vídeos. Os dados ficam em uma planilha do Google (Google Sheets API v4).
 
 ## Funcionalidades
 
-* **Gestão de Filas:** Adição rápida de alunos à fila de espera para utilização dos aparelhos.
-* **Integração com Google Sheets:** Exportação e importação dos participantes, movimentos e históricos de aprendizados, o que se mostra extremamente útil para acompanhar a evolução dos alunos ao decorrer do tempo.
-* **Acervo de movimentos aéreos:** Cada movimento possui uma descrição detalhada de como ser feito, além de dezenas de vídeos e fotos para o melhor entendimento.
+* **Fila:** adicionar alunos à fila de espera, reordenar (arrastar) e remover (deslizar).
+* **Tabela:** matriz alunos × movimentos com o status de cada um (já fez, aprendeu, não consegue), ordenação, busca e votação de dificuldade.
+* **Acervo de movimentos:** descrição por seções (montagem, desmontagem, dicas), fotos e vídeos, com links entre movimentos.
+* **Galeria:** vídeos em rolagem circular.
+* **Horários:** grade de oficinas (página do Canva).
 
-## Tecnologias e Arquitetura
+## Arquitetura
 
-* O desenvolvimento do app priorizou componentes modernos do ecossistema Android.
-* O Google Sheets foi usado como nuvem para o armazenamento dos dados (**Google Sheets API v4**).
-* O código-fonte foi desenvolvido em Java.
+MVVM com **LiveData**, organizada em camadas. As camadas `model` e `data` não dependem de telas e, em sua maior parte, nem do Android, então são testáveis na JVM.
 
-### Arquitetura MVVM (Model-View-ViewModel)
-* O aplicativo segue a arquitetura estrutural MVVM. 
-* O gerenciamento de estado e a reatividade são feitos através do padrão **LiveData** e **MutableLiveData**. Isso permite que os fragmentos da interface visual reajam de forma assíncrona e automática a mudanças nos dados (como atualizações na fila de praticantes, status de aprendizado e postagens da galeria).
+```
+com.example.ufabcirco
+├── MainActivity                  abas + liga/desliga a sincronização com o ciclo de vida
+├── model/                        domínio puro (imutável): Pessoa, Movimento, Postagem,
+│                                 StatusMovimento, TipoMovimento, NivelDificuldade,
+│                                 FilaDePessoas, CadastroDePessoas, CatalogoDeMovimentos,
+│                                 OrdenacaoMovimentos, DescricaoMovimento, TextoComReferencias
+├── data/                         PlanilhaRemota (interface) ← PlanilhaGoogleSheets
+│                                 PlanilhaConversor (linhas ⇄ domínio), SnapshotPlanilha,
+│                                 SincronizadorPlanilha (ciclo de leitura/envio), ConectividadeRede
+├── viewmodel/                    CircoViewModel (coordena modelo + sincronização), EventoUnico
+└── ui/
+    ├── principal/                AbaPrincipal (enum), AbasPagerAdapter
+    ├── fila/  tabela/  galeria/  perfil/  movimento/  horarios/  video/
+    └── comum/                    Paleta, Dimensoes, CircoDialogBuilder, OutlineTextView, ...
+```
 
-### Interface de Usuário (UI) e Componentes
-A interface foi construída combinando bibliotecas do **Material Design** e **ConstraintLayout** para responsividade.
-* **Navegação por Abas:** O app se divide entre as abas "Fila", "Tabela", "Galeria" e "Horários".
-* **Listas de Alta Performance:** Todas as exibições em grade, tabelas e filas foram implementadas utilizando **RecyclerView**. Para garantir fluidez visual e economia de processamento durante a atualização constante dos alunos, as classes adaptadoras fazem uso da classe utilitária **DiffUtil**, que calcula e anima apenas as diferenças entre as listas antigas e novas.
-* **Layouts Dinâmicos:** Na exibição da fila, a biblioteca **FlexboxLayout** do Google foi empregada para organizar dinamicamente as "tags" (chips coloridos baseados no status de aprendizado) das acrobacias que os alunos dominam, quebrando linhas automaticamente conforme o espaço horizontal da tela.
-* Já na tabela de progresso, as células e colunas são geradas e dimensionadas programaticamente para formar uma matriz visual de desempenho.
-
-### Mídia e Gerenciamento de Vídeos
-* O aplicativo conta com uma aba de galeria construída para suportar mídia visual rica, exibindo demonstrações de movimentos de forma contínua e em loop através do componente nativo (timeline).
-* Para manipulação avançada de mídia, o projeto também integra as bibliotecas **Glide** (para carregamento e cache eficiente de imagens) e **ExoPlayer**.
-
-### Integração em Nuvem (Google Sheets API)
-* Todo o fluxo de permissões e segurança é validado pelas bibliotecas oficias do Google Client e autenticação OAuth2.
-
-## Como rodar o projeto localmente
+## Como rodar
 
 ### Pré-requisitos
-* Android Studio (versão mais recente recomendada).
-* JDK 17 ou superior.
-* Configuração da API do Google (Chave de API ou arquivo de credenciais OAuth 2.0 inseridos via `local.properties`).
+* Android Studio recente e JDK 17.
+* Chave de API do Google (leitura) e conta de serviço (escrita) com acesso à planilha.
 
-### Passos para Instalação
-* Baixe o apk mais atualizado presente em https://github.com/krodfer/silkApp/releases
+### Configuração
+1. Mude `local.properties.example` para `local.properties` e preencha `API_KEY` e `google.sheets.service.key`.
+2. A primeira coluna possui em suas primeiras linhas o cabeçalho (Movimento, Tipo!, Dificuldade!, Foto!, Video!, Info!, Text!, Variantes!) e após isso, segue o nome dos participantes. Nas colunas seguintes, segue o nome dos movimentos. O aplicativo é usado para tecido acrobático, mas mudando apenas a planilha, pode ser modificado para ensinar qualquer modalidade (lira, dança, ioga, trapézio, etc)
+
+### APK
+Baixe o mais recente em https://github.com/krodfer/silkApp/releases

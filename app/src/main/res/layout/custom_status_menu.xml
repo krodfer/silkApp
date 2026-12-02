@@ -6,7 +6,7 @@
     android:gravity="center">
 
     <ImageButton
-        android:id="@+id/btn_white"
+        android:id="@+id/btnWhite"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_margin="4dp"
@@ -14,7 +14,7 @@
         android:contentDescription="Status: Branco" />
 
     <ImageButton
-        android:id="@+id/btn_yellow"
+        android:id="@+id/btnYellow"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_margin="4dp"
@@ -22,7 +22,7 @@
         android:contentDescription="Status: Já fez" />
 
     <ImageButton
-        android:id="@+id/btn_blue"
+        android:id="@+id/btnBlue"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_margin="4dp"
@@ -30,7 +30,7 @@
         android:contentDescription="Status: Aprendeu" />
 
     <ImageButton
-        android:id="@+id/btn_red"
+        android:id="@+id/btnRed"
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:layout_margin="4dp"
